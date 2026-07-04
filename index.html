@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish — Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15121c;
+    --surface:#211d2b;
+    --surface-2:#282235;
+    --line:#3a3348;
+    --text:#f4efe6;
+    --text-muted:#b4acc4;
+    --amber:#f2b705;
+    --coral:#ff5c4d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Work Sans',sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .display{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:0.01em;}
+  .mono{font-family:'Space Mono',monospace;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  section{padding:120px 0;}
+  @media (max-width:640px){ section{padding:72px 0;} .wrap{padding:0 20px;} }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(21,18,28,0.92), rgba(21,18,28,0));
+    backdrop-filter:blur(2px);
+  }
+  header.nav .logo{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:22px;letter-spacing:0.02em;text-transform:uppercase;}
+  header.nav .links{display:flex;gap:28px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;}
+  header.nav .links a{color:var(--text-muted);transition:color .2s;}
+  header.nav .links a:hover{color:var(--amber);}
+  @media (max-width:640px){ header.nav .links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    padding-top:80px;
+  }
+  .hero-grid-bg{
+    position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0.5;
+  }
+  .hero-grid-bg span{
+    position:absolute;width:6px;height:6px;border-radius:1px;background:var(--line);
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.18em;
+    color:var(--coral);text-transform:uppercase;margin-bottom:20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--coral);display:inline-block;}
+  h1.hero-name{
+    font-size:clamp(72px,16vw,180px);
+    font-weight:900;
+    line-height:0.85;
+    color:var(--text);
+    margin-bottom:8px;
+  }
+  h1.hero-name .accent{color:var(--amber);}
+  .hero-role{
+    font-size:clamp(18px,3vw,28px);
+    color:var(--text-muted);
+    max-width:640px;
+    font-weight:500;
+    margin-top:18px;
+    line-height:1.5;
+  }
+  .hero-links{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;
+    font-size:14px;font-weight:600;letter-spacing:0.03em;
+    border:1px solid var(--line);
+    transition:all .25s ease;
+  }
+  .btn.primary{background:var(--amber);color:#15121c;border-color:var(--amber);}
+  .btn.primary:hover{background:#ffce33;transform:translateY(-2px);}
+  .btn.ghost:hover{border-color:var(--text);transform:translateY(-2px);}
+  .btn svg{width:14px;height:14px;}
+
+  /* ---------- marquee ---------- */
+  .marquee-wrap{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:22px 0;overflow:hidden;white-space:nowrap;background:var(--surface);
+  }
+  .marquee{display:inline-block;animation:scroll 28s linear infinite;}
+  .marquee span{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:22px;
+    text-transform:uppercase;letter-spacing:0.03em;color:var(--text-muted);
+    margin:0 28px;
+  }
+  .marquee span.dot{color:var(--coral);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion:reduce){ .marquee{animation:none;} }
+
+  /* ---------- section headers ---------- */
+  .sec-head{margin-bottom:56px;}
+  .sec-head .eyebrow{margin-bottom:14px;}
+  .sec-head h2{
+    font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1;
+  }
+  .sec-head p{color:var(--text-muted);max-width:520px;margin-top:16px;font-size:16px;line-height:1.6;}
+
+  /* ---------- cards grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:36px;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+    opacity:0;transform:translateY(24px);
+  }
+  .card.in-view{opacity:1;transform:translateY(0);}
+  .card:hover{border-color:var(--amber);background:var(--surface-2);}
+  .card.featured{grid-column:1 / -1;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;gap:12px;flex-wrap:wrap;}
+  .card-tag{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    color:var(--coral);text-transform:uppercase;border:1px solid var(--coral);
+    padding:5px 10px;border-radius:999px;
+  }
+  .card-index{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted);}
+  .card h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;text-transform:uppercase;margin-bottom:18px;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .card li{
+    color:var(--text-muted);font-size:15px;line-height:1.55;padding-left:18px;position:relative;
+  }
+  .card li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--amber);border-radius:1px;}
+  .card-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+  .card-links a{
+    font-family:'Space Mono',monospace;font-size:12px;color:var(--text);
+    border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s, color .2s;
+  }
+  .card-links a:hover{color:var(--amber);border-color:var(--amber);}
+  .stat-row{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap;}
+  .stat{}
+  .stat .num{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;color:var(--amber);line-height:1;}
+  .stat .lab{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;}
+
+  /* ---------- personal brand section ---------- */
+  .personal-card{
+    background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:52px;
+    display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+    opacity:0;transform:translateY(24px);transition:all .3s ease;
+  }
+  .personal-card.in-view{opacity:1;transform:translateY(0);}
+  .personal-card .left{flex:1;min-width:260px;}
+  .personal-card h3{font-family:'Big Shoulders Display',sans-serif;font-size:42px;font-weight:900;text-transform:uppercase;margin-bottom:14px;}
+  .personal-card p{color:var(--text-muted);line-height:1.7;font-size:16px;max-width:460px;}
+  .tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  .pill{font-family:'Space Mono',monospace;font-size:11px;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;}
+
+  /* ---------- pricing ---------- */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:900px){ .price-grid{grid-template-columns:1fr;} }
+  .price-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:36px 32px;
+    display:flex;flex-direction:column;
+    opacity:0;transform:translateY(24px);
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .price-card.in-view{opacity:1;transform:translateY(0);}
+  .price-card:hover{border-color:var(--amber);background:var(--surface-2);}
+  .price-card.highlight{border-color:var(--amber);}
+  .price-tier{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;
+    color:var(--coral);text-transform:uppercase;margin-bottom:14px;
+  }
+  .price-card h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;text-transform:uppercase;margin-bottom:10px;}
+  .price-amount{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:900;
+    font-size:clamp(24px,3vw,30px);color:var(--amber);line-height:1.15;margin-bottom:22px;
+  }
+  .price-amount span{font-family:'Space Mono',monospace;font-size:13px;color:var(--text-muted);font-weight:400;display:block;margin-top:4px;text-transform:none;letter-spacing:0;}
+  .price-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:auto;}
+  .price-card li{color:var(--text-muted);font-size:14px;line-height:1.5;padding-left:18px;position:relative;}
+  .price-card li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--amber);border-radius:1px;}
+  .price-note{margin-top:32px;color:var(--text-muted);font-size:13px;font-family:'Space Mono',monospace;}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 40px;
+  }
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  footer .logo{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;}
+  footer .flinks{display:flex;gap:24px;}
+  footer .flinks a{font-size:13px;color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600;transition:color .2s;}
+  footer .flinks a:hover{color:var(--amber);}
+  footer .copy{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);margin-top:24px;text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="logo">Krish</div>
+  <nav class="links">
+    <a href="#agency">Agency</a>
+    <a href="#freelance">Freelance</a>
+    <a href="#personal">Personal</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid-bg" id="heroGrid"></div>
+  <div class="wrap">
+    <div class="eyebrow">Social Media Manager · Mumbai</div>
+    <h1 class="hero-name">Krish<span class="accent">.</span></h1>
+    <p class="hero-role">I plan the calendar, run the campaign, and grow the page — for agency clients at LS Digital, and for the brands I've built myself.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="https://www.instagram.com/krishhkripalanii" target="_blank" rel="noopener">
+        Instagram
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+      </a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/krish-massand" target="_blank" rel="noopener">
+        LinkedIn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Canon</span><span class="dot">·</span>
+    <span>Dr Batra's</span><span class="dot">·</span>
+    <span>Pringles</span><span class="dot">·</span>
+    <span>Parul University</span><span class="dot">·</span>
+    <span>CarsFinity</span><span class="dot">·</span>
+    <span>Suryavan Holidays</span><span class="dot">·</span>
+    <span>Canon</span><span class="dot">·</span>
+    <span>Dr Batra's</span><span class="dot">·</span>
+    <span>Pringles</span><span class="dot">·</span>
+    <span>Parul University</span><span class="dot">·</span>
+    <span>CarsFinity</span><span class="dot">·</span>
+    <span>Suryavan Holidays</span><span class="dot">·</span>
+  </div>
+</div>
+
+<section id="agency">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">IG · 01 — 04</div>
+      <h2>Agency Work</h2>
+      <p>Client social media handled end-to-end at LS Digital — planning, content, and campaigns.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Content Strategy</span>
+          <span class="card-index">IG · 01</span>
+        </div>
+        <h3>Canon</h3>
+        <ul>
+          <li>Owned end-to-end monthly content calendars across Canon's social channels</li>
+          <li>Planned and executed moment-marketing campaigns, including World Photography Day</li>
+          <li>Balanced always-on content with campaign-specific pushes</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Planning & Execution</span>
+          <span class="card-index">IG · 02</span>
+        </div>
+        <h3>Dr Batra's</h3>
+        <ul>
+          <li>Full ownership of social content planning and execution, start to finish</li>
+          <li>Led the Positive Health Awards campaign end-to-end</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">ORM & Planning</span>
+          <span class="card-index">IG · 03</span>
+        </div>
+        <h3>Pringles</h3>
+        <ul>
+          <li>Served as Online Reputation Manager during the Pringles Duck Lips Challenge campaign</li>
+          <li>Owned monthly social content planning outside campaign windows</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Creative Strategy</span>
+          <span class="card-index">IG · 04</span>
+        </div>
+        <h3>Parul University</h3>
+        <ul>
+          <li>Diagnosed underperforming MBA, M.Pharm, and B.Tech admissions campaigns</li>
+          <li>Built three creative directions — ROI-led, FOMO-driven, and urgency + social proof</li>
+          <li>Designed an A/B/C testing framework to identify what actually converts</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">IG · 05 — 08</div>
+      <h2>Freelance Work</h2>
+      <p>Brands and pages I've grown independently, outside the agency.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card featured">
+        <div class="card-top">
+          <span class="card-tag">Co-Founder & Social Lead</span>
+          <span class="card-index">IG · 05</span>
+        </div>
+        <h3>CarsFinity</h3>
+        <ul>
+          <li>Car detailing studio based in Turbhe, Navi Mumbai — started the Instagram page as car-care educators for everyday drivers</li>
+          <li>Launched in August, crossed 25K+ followers organically in about 6 months</li>
+          <li>Multiple reels performing well beyond typical reach, with no paid boosting</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat"><div class="num">25K+</div><div class="lab">Organic followers</div></div>
+          <div class="stat"><div class="num">~6mo</div><div class="lab">Time to 25K</div></div>
+          <div class="stat"><div class="num">100%</div><div class="lab">Organic growth</div></div>
+        </div>
+        <div class="card-links">
+          <a href="https://www.instagram.com/carsfinity.in" target="_blank" rel="noopener">View Page ↗</a>
+          <a href="https://www.instagram.com/reel/DM77mtuNyMQ" target="_blank" rel="noopener">Watch Reel 1 ↗</a>
+          <a href="https://www.instagram.com/reel/DOLPFQLim3R" target="_blank" rel="noopener">Watch Reel 2 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Social Media Manager</span>
+          <span class="card-index">IG · 06</span>
+        </div>
+        <h3>Nutritionist Heemangi</h3>
+        <ul>
+          <li>Owned content planning and posting for a nutrition-focused personal brand</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.instagram.com/nutritionist_heemangi" target="_blank" rel="noopener">View Page ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Social Media Manager</span>
+          <span class="card-index">IG · 07</span>
+        </div>
+        <h3>Suryavan Holidays</h3>
+        <ul>
+          <li>Built the brand's social media presence from the ground up</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.instagram.com/suryavanholidays" target="_blank" rel="noopener">View Page ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-tag">Social Media Manager</span>
+          <span class="card-index">IG · 08</span>
+        </div>
+        <h3>Chef.Kravings</h3>
+        <ul>
+          <li>Handled end-to-end social media management for the page</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://www.instagram.com/chef.kravings" target="_blank" rel="noopener">View Page ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="personal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">IG · 09</div>
+      <h2>Personal Brand</h2>
+      <p>Running the same discipline on my own page that I bring to client work.</p>
+    </div>
+    <div class="personal-card">
+      <div class="left">
+        <h3>Raw & Real</h3>
+        <p>A fitness content project on my own page — daily gym reels shot to a fixed format, with a consistent voice and posting rhythm. It's where I test content ideas before they go to clients.</p>
+        <div class="tag-row">
+          <span class="pill">Vertical 4K</span>
+          <span class="pill">Daily Reels</span>
+          <span class="pill">Consistent Format</span>
+        </div>
+      </div>
+      <a class="btn primary" href="https://www.instagram.com/krishhkripalanii" target="_blank" rel="noopener">
+        View Page
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Rates</div>
+      <h2>Work With Me</h2>
+      <p>Monthly retainer plans — scoped to how much of your social presence you want handled.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="price-tier">Basic</div>
+        <h3>Starter</h3>
+        <div class="price-amount">₹15,000–₹25,000<span>per month</span></div>
+        <ul>
+          <li>1–2 platforms</li>
+          <li>2–3 posts per week</li>
+        </ul>
+      </div>
+
+      <div class="price-card highlight">
+        <div class="price-tier">Standard</div>
+        <h3>Growth</h3>
+        <div class="price-amount">₹25,000–₹50,000<span>per month</span></div>
+        <ul>
+          <li>2–3 platforms</li>
+          <li>Daily posts</li>
+          <li>Basic Reels & graphics</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Full Service</div>
+        <h3>Scale</h3>
+        <div class="price-amount">₹50,000–₹1,00,000+<span>per month</span></div>
+        <ul>
+          <li>3+ platforms</li>
+          <li>Advanced video editing</li>
+          <li>Ad campaign management</li>
+          <li>In-depth analytics & reporting</li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="price-note">Final scope and pricing adjusted based on your brand's specific needs.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="logo">Krish</div>
+      <div class="flinks">
+        <a href="https://www.instagram.com/krishhkripalanii" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/krish-massand" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Krish — Social Media Manager, Mumbai</div>
+  </div>
+</footer>
+
+<script>
+  // ambient hero dot grid
+  const heroGrid = document.getElementById('heroGrid');
+  const cols = 14, rows = 8;
+  for(let i=0;i<cols*rows;i++){
+    const dot = document.createElement('span');
+    const x = (i % cols) * (100/cols);
+    const y = Math.floor(i / cols) * (100/rows);
+    dot.style.left = x + '%';
+    dot.style.top = y + '%';
+    dot.style.opacity = Math.random() * 0.5 + 0.1;
+    heroGrid.appendChild(dot);
+  }
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.card, .personal-card, .price-card').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
